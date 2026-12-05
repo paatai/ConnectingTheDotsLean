@@ -67,9 +67,9 @@ Faithfulness:
   of `Z(P)` contains `S`".
 * "Total degree" is `MvPolynomial.totalDegree`; `P ≠ 0` is required; reducible `P` are allowed.
 * "Least integer": `AdmissibleDegrees n` is nonempty (`admissibleDegrees_nonempty`, via
-  `D(n) ≤ n` for `n ≥ 1`), so `D n` is its minimum (`D_spec`). With this definition
-  `D(0) = 1`, since a component must exist; the theorems of Part II are only about `n ≥ 1`, and
-  the Part I bound holds for all `n`.
+  `D(n) ≤ n` for `n ≥ 1`), so `D n` is its minimum (`D_spec`). For `n = 0` the definition asks
+  for a nonempty zero set, so `D(0) = 1` (only `D(0) ≤ 1`, `D_zero_le`, is used); Theorem II.1.1
+  is only about `n ≥ 1`, and the Part I bound is proved for all `n`.
 * The `lim sup` is stated twice: as "some `c < 44.23` bounds `D(n)/√n` eventually" and with
   `Filter.limsup` together with boundedness (in `ℝ`, `Filter.limsup` of an unbounded sequence is
   a junk value, so boundedness is part of the statement).
