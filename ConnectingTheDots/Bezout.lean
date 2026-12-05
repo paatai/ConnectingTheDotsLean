@@ -40,14 +40,14 @@ lemma totalDegree_sepPoly_le (z w : Plane) : (sepPoly z w).totalDegree ≤ 1 := 
 
 lemma eval_sepPoly_left {z w : Plane} (h : z ≠ w) : eval z (sepPoly z w) = 1 := by
   unfold sepPoly
-  rw [dif_neg h]
+  rw [dite_eq_right h]
   have hi := Classical.choose_spec (Function.ne_iff.mp h)
   simp only [map_mul, eval_C, map_sub, eval_X]
   field_simp [sub_ne_zero.mpr hi]
 
 lemma eval_sepPoly_right {z w : Plane} (h : z ≠ w) : eval w (sepPoly z w) = 0 := by
   unfold sepPoly
-  rw [dif_neg h]
+  rw [dite_eq_right h]
   simp
 
 /-- Lagrange basis polynomial for the point `z` of the finite set `Z`. -/

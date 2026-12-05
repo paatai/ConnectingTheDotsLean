@@ -50,7 +50,7 @@ theorem hasFDerivAt_eval (P : Poly) (z : Plane) :
         eval z p • (ContinuousLinearMap.proj i : Plane →L[ℝ] ℝ) + z i • polyDeriv p z := by
       ext h
       simp only [polyDeriv_apply, pderiv_mul, pderiv_X, map_add, map_mul, eval_X,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.proj_apply,
+        add_apply, smul_apply, ContinuousLinearMap.proj_apply,
         smul_eq_mul, Fin.sum_univ_two]
       fin_cases i <;> simp <;> ring
     have hfun : (fun w => eval w (p * X i)) = (fun w => eval w p) * (fun w : Plane => w i) := by
@@ -168,8 +168,8 @@ theorem exists_eq_C_mul_of_wronskian {Q₁ Q₂ : Poly} (hQ₂ : Q₂ ≠ 0)
     rw [hfun]
     convert h1 using 1
     ext v
-    simp only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.smul_apply, smul_eq_mul, polyDeriv_apply, Fin.sum_univ_two]
+    simp only [zero_apply, add_apply,
+      smul_apply, smul_eq_mul, polyDeriv_apply, Fin.sum_univ_two]
     have h0 := congrArg (eval z) (h 0)
     have h1' := congrArg (eval z) (h 1)
     simp only [map_sub, map_mul, map_zero] at h0 h1'

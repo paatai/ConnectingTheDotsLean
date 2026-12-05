@@ -78,7 +78,7 @@ lemma radialRetract_of_le {R : ℝ} {z : Plane} (h : eNormSq z ≤ R ^ 2) : radi
 lemma eNormSq_radialRetract_of_gt {R : ℝ} (hR : 0 < R) {z : Plane} (h : R ^ 2 < eNormSq z) :
     eNormSq (radialRetract R z) = R ^ 2 := by
   have hpos : 0 < eNormSq z := lt_trans (by positivity) h
-  simp only [radialRetract, not_le.mpr h, if_false, eNormSq_smul, div_pow,
+  simp only [radialRetract, not_le.mpr h, ite_false, eNormSq_smul, div_pow,
     Real.sq_sqrt hpos.le]
   field_simp
 

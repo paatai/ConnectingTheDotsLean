@@ -138,8 +138,8 @@ def Good (S A : Finset Plane) (QA : Poly) (v : Plane) : Prop :=
      ((∀ t, t < s → 0 < eval (γ t) QA) ∧ (∀ t, s < t → eval (γ t) QA < 0)))
 
 /-- Witnesses for `v` in the pencil through `B` make `v` a good point of `A = B ∪ {v}`. -/
-lemma good_of_hasWitnesses {d : ℕ} {S B : Finset Plane} {F G QA : Poly} {v : Plane}
-    (hvS : v ∈ S) (hvB : v ∉ B) (hGv : eval v G ≠ 0)
+lemma good_of_hasWitnesses {S B : Finset Plane} {F G QA : Poly} {v : Plane}
+    (hGv : eval v G ≠ 0)
     (hprop : ∃ c : ℝ, c ≠ 0 ∧ QA = C c * (F - C (ratio F G v) * G))
     (hw : HasWitnesses F G (S \ B) v) : Good S (insert v B) QA v := by
   obtain ⟨c, hc0, hQA⟩ := hprop
@@ -329,12 +329,11 @@ theorem removal_step {d : ℕ} (hd : 1 ≤ d) {S : Finset Plane} (hgen : Generic
       intro v hv
       rw [Finset.mem_filter] at hv ⊢
       refine ⟨hv.1, fun hw => hv.2 ?_⟩
-      obtain ⟨hvS, hvB⟩ := Finset.mem_sdiff.mp hv.1
       obtain ⟨hQA0, hQAd, hQAvan⟩ := hQA (insert v B) (hcardvB v hv.1)
       obtain ⟨c, hc⟩ := proportional_of_interpOK (hIvB v hv.1) (by rw [hcardvB v hv.1]; omega)
         hQAd (hQvd v) hQAvan (hQvvan v hv.1) (hQv0 v hv.1)
       have hc0 : c ≠ 0 := by rintro rfl; rw [C_0, zero_mul] at hc; exact hQA0 hc
-      exact good_of_hasWitnesses (d := d) hvS hvB (hGv v hv.1) ⟨c, hc0, hc⟩ hw
+      exact good_of_hasWitnesses (hGv v hv.1) ⟨c, hc0, hc⟩ hw
     have hsplit := Finset.card_filter_add_card_filter_not
       (s := V) (fun v => Good S (insert v B) (QA (insert v B)) v)
     have := Finset.card_le_card hsub

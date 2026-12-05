@@ -250,7 +250,7 @@ lemma generically_smoothOK_old {d : ℕ} {T : Finset Plane} {b : Plane} (h : Smo
     · simp [hQ₀T t ht, hBT t ht]
   · intro h0
     have := congrFun h0 i
-    simp only [grad, map_sub, map_mul, pderiv_C, zero_mul, zero_add, Derivation.leibniz,
+    simp only [grad, map_sub, map_mul, pderiv_C, Derivation.leibniz,
       smul_eq_mul, eval_C, hBb, mul_zero, sub_zero, add_zero, Pi.zero_apply] at this
     exact hi this
 

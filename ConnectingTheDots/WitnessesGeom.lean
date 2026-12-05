@@ -52,8 +52,8 @@ lemma hasFDerivAt_ratio (F G : Poly) {z : Plane} (hz : eval z G ≠ 0) :
   rw [hfun]
   convert h using 1
   ext v
-  simp only [ratioDeriv_apply, wron, Fin.sum_univ_two, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, smul_eq_mul, polyDeriv_apply]
+  simp only [ratioDeriv_apply, wron, Fin.sum_univ_two, add_apply,
+    smul_apply, smul_eq_mul, polyDeriv_apply]
   field_simp
   ring
 
@@ -136,7 +136,7 @@ lemma sideStep_spec {F G : Poly} {v : Plane} (hG : eval v G ≠ 0) (hJ : wron F 
       (eval (v - τ • wron F G v) G ≠ 0 ∧ ratio F G (v - τ • wron F G v) < ratio F G v) ∧
       (eval (v + τ • wron F G v) G ≠ 0 ∧ ratio F G v < ratio F G (v + τ • wron F G v)) := by
   have h : eval v G ≠ 0 ∧ wron F G v ≠ 0 := ⟨hG, hJ⟩
-  simp only [sideStep, dif_pos h]
+  simp only [sideStep, dite_eq_left h]
   exact Classical.choose_spec (local_sides h.1 h.2)
 
 /-! ### The component adjacent from below -/
@@ -236,12 +236,12 @@ lemma lowerComp_disjoint {F G : Poly} {V : Finset Plane} {v v' : Plane} (hv : v 
 lemma path_trans_of_le_half {X : Type*} [TopologicalSpace X] {x y z : X} (γ : Path x y)
     (γ' : Path y z) (t : unitInterval) (ht : (t : ℝ) ≤ 1 / 2) :
     (γ.trans γ') t = γ ⟨2 * t, by constructor <;> nlinarith [t.2.1, t.2.2]⟩ := by
-  rw [Path.trans_apply, dif_pos ht]
+  rw [Path.trans_apply, dite_eq_left ht]
 
 lemma path_trans_of_half_lt {X : Type*} [TopologicalSpace X] {x y z : X} (γ : Path x y)
     (γ' : Path y z) (t : unitInterval) (ht : 1 / 2 < (t : ℝ)) :
     (γ.trans γ') t = γ' ⟨2 * t - 1, by constructor <;> nlinarith [t.2.1, t.2.2]⟩ := by
-  rw [Path.trans_apply, dif_neg (not_le.mpr ht)]
+  rw [Path.trans_apply, dite_eq_right (not_le.mpr ht)]
 
 lemma path_trans_prop_lt_one {X : Type*} [TopologicalSpace X] {x y z : X} {P : X → Prop}
     (γ : Path x y) (γ' : Path y z) (h1 : ∀ t, P (γ t))

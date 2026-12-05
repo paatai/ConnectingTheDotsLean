@@ -153,10 +153,9 @@ lemma hasFDerivAt_barrier (F G : Poly) (T ε : ℝ) (c : Plane) {z : Plane} (hz 
   rw [hfun']
   refine hH.congr_fderiv ?_
   ext h
-  simp only [critPoly, ← hEdef, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [critPoly, ← hEdef, add_apply, smul_apply,
     smul_eq_mul, nsmul_eq_mul, polyDeriv_apply, Fin.sum_univ_two, ContinuousLinearMap.proj_apply,
-    map_add, map_sub, map_mul, map_pow, eval_C, eval_X, ContinuousLinearMap.coe_sum',
-    Finset.sum_apply, Pi.add_apply]
+    map_add, map_sub, map_mul, map_pow, eval_C, eval_X]
   field_simp
   simp only [Nat.cast_ofNat, show (2 : ℕ) - 1 = 1 from rfl, pow_one]
   ring
@@ -167,9 +166,7 @@ lemma critPoly_eq_zero_of_isLocalMin {F G : Poly} {T ε : ℝ} {c z : Plane} (hz
     eval z (critPoly F G T ε c i) = 0 := by
   have h := hmin.hasFDerivAt_eq_zero (hasFDerivAt_barrier F G T ε c hz)
   have h' := DFunLike.congr_fun h (Pi.single i 1)
-  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_sum', Finset.sum_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.proj_apply, smul_eq_mul,
-    ContinuousLinearMap.zero_apply, Fin.sum_univ_two] at h'
+  simp only [smul_apply, smul_eq_mul, zero_apply, Fin.sum_univ_two] at h'
   have hG3 : 2 / eval z G ^ 3 ≠ 0 := div_ne_zero two_ne_zero (pow_ne_zero 3 hz)
   fin_cases i <;> simpa [hG3] using h'
 
@@ -217,7 +214,7 @@ lemma jacDet_critPoly_ne_zero {F G : Poly} {T ε : ℝ} {c z : Plane} (hε : ε 
   have hdetP := congrArg ContinuousLinearMap.det huniq
   rw [det_pi_polyDeriv] at hdetP
   rw [hdetP]
-  simp only [ContinuousLinearMap.det, ContinuousLinearMap.coe_smul, LinearMap.det_smul,
+  simp only [ContinuousLinearMap.det, ContinuousLinearMap.toLinearMap_smul, LinearMap.det_smul,
     Module.finrank_fin_fun]
   exact mul_ne_zero (pow_ne_zero _ (mul_ne_zero hε (pow_ne_zero 3 hz))) hdet
 
@@ -240,7 +237,7 @@ lemma exists_regular_value (F G : Poly) (T : ℝ) {ε : ℝ} (hε : ε ≠ 0) :
     simp
   obtain ⟨c, hcbox, hcS⟩ : (box \ Φ '' S).Nonempty := by
     by_contra h
-    rw [Set.not_nonempty_iff_eq_empty, Set.diff_eq_empty] at h
+    rw [Set.not_nonempty_iff_eq_empty, Set.sdiff_eq_empty] at h
     exact hbox (measure_mono_null h hSard)
   refine ⟨c, fun i => ?_, fun z hz hzc hdet0 => hcS ⟨z, ⟨hz, hdet0⟩, hzc⟩⟩
   have := hcbox i (Set.mem_univ i)
@@ -273,7 +270,7 @@ lemma exists_isLocalMin_mem_lowerComp {F G : Poly} {T ε : ℝ} (hε : 0 < ε) {
     · exact continuous_const.mul ((MvPolynomial.continuous_eval G).pow 2)
   have hKG : ∀ z ∈ K, eval z G ≠ 0 := by
     intro z hz hG0
-    simp only [hKdef, mem_setOf_eq, hG0] at hz
+    simp only [hKdef, mem_ofPred_eq, hG0] at hz
     norm_num at hz
     nlinarith [sq_nonneg (eval z E)]
   have hHmul : ∀ z, eval z G ≠ 0 →
@@ -284,7 +281,7 @@ lemma exists_isLocalMin_mem_lowerComp {F G : Poly} {T ε : ℝ} (hε : 0 < ε) {
   have hK_iff : ∀ z, eval z G ≠ 0 → (z ∈ K ↔ H z ≤ lam) := by
     intro z hz
     have hG2 : 0 < eval z G ^ 2 := by positivity
-    simp only [hKdef, mem_setOf_eq]
+    simp only [hKdef, mem_ofPred_eq]
     rw [← hHmul z hz]
     exact mul_le_mul_iff_left₀ hG2
   have hKbdd : Bornology.IsBounded K := by
@@ -317,7 +314,7 @@ lemma exists_isLocalMin_mem_lowerComp {F G : Poly} {T ε : ℝ} (hε : 0 < ε) {
   have hzsW : zs ∈ W := by
     by_contra hnot
     have hle : ratio F G zs ≤ ratio F G v := by
-      haveI : (nhdsWithin zs (lowerComp F G v)).NeBot :=
+      have : (nhdsWithin zs (lowerComp F G v)).NeBot :=
         mem_closure_iff_nhdsWithin_neBot.mp hzsM.1
       refine le_of_tendsto ((continuousAt_ratio F G hzsG).tendsto.mono_left
         (nhdsWithin_le_nhds (s := lowerComp F G v))) ?_

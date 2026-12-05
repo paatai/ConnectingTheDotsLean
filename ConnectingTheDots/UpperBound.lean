@@ -159,7 +159,7 @@ theorem generic_bound : ∀ (m : ℕ) (S : Finset Plane), S.card = m → ∀ dma
 
 /-- If every `n`-point set that is generic up to degree `dmax` is connectable with degree `≤ B`,
 then `D(n) ≤ ⌊B⌋ + 2`. -/
-theorem D_le_of_generic_bound {n : ℕ} (hn : 1 ≤ n) (dmax : ℕ) {B : ℝ} (hB : 0 ≤ B)
+theorem D_le_of_generic_bound {n : ℕ} (hn : 1 ≤ n) (dmax : ℕ) {B : ℝ}
     (hgen : ∀ S : Finset Plane, S.card = n → GenericUpTo dmax S → Connectable S B) :
     D n ≤ ⌊B⌋₊ + 2 := by
   apply D_le_of_forall hn
@@ -198,7 +198,7 @@ theorem D_le_of_generic_bound {n : ℕ} (hn : 1 ≤ n) (dmax : ℕ) {B : ℝ} (h
 /-- **Theorem II.1.1, upper bound:** `D(n) ≤ 64 √n + 2` for every `n ≥ 1`. -/
 theorem D_le_sixtyfour_sqrt_add_two {n : ℕ} (hn : 1 ≤ n) :
     (D n : ℝ) ≤ 64 * Real.sqrt n + 2 := by
-  have h := D_le_of_generic_bound hn (stageDeg n) (by positivity)
+  have h := D_le_of_generic_bound hn (stageDeg n)
     (fun S hS hgen => generic_bound n S hS (stageDeg n) le_rfl hgen)
   have h1 : ((⌊64 * Real.sqrt n⌋₊ : ℕ) : ℝ) ≤ 64 * Real.sqrt n := Nat.floor_le (by positivity)
   have h2 : (D n : ℝ) ≤ ((⌊64 * Real.sqrt n⌋₊ + 2 : ℕ) : ℝ) := by exact_mod_cast h

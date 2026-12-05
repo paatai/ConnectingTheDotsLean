@@ -223,8 +223,8 @@ theorem separation {Q : Plane → ℝ} (hQ : Continuous Q) {u w v : Plane} (γ :
   obtain ⟨m₁, hm₁, hm₁le⟩ := exists_pos_le_abs_of_isCompact hFrc hQ.continuousOn (by
     rintro z ⟨hzB, hzσ⟩ hQz
     rcases hσZB z ⟨hQz, hzB⟩ with h | h
-    · rw [mem_setOf_eq, h] at hzσ; norm_num at hzσ
-    · rw [mem_setOf_eq, h] at hzσ; norm_num at hzσ)
+    · rw [mem_ofPred_eq, h] at hzσ; norm_num at hzσ
+    · rw [mem_ofPred_eq, h] at hzσ; norm_num at hzσ)
   set Lα := range α ∩ {z | σ z ≤ 1 / 2} with hLαdef
   have hLαc : IsCompact Lα :=
     (isCompact_range α.continuous).inter_right (isClosed_le σ.continuous continuous_const)
@@ -233,7 +233,7 @@ theorem separation {Q : Plane → ℝ} (hQ : Continuous Q) {u w v : Plane} (γ :
     have hzZB : α t ∈ ZB := ⟨hQz, hαB t⟩
     have hzY : α t ∉ Y := fun h => Set.disjoint_left.mp hYL h ⟨⟨t, rfl⟩, hzZB⟩
     have := hσY' ⟨hzZB, hzY⟩
-    rw [mem_setOf_eq, this] at hzσ
+    rw [mem_ofPred_eq, this] at hzσ
     norm_num at hzσ)
   -- near `s`, the path `γ` stays where `σ < 1/2`
   have hσv : σ v = 0 := hσY hvY
@@ -255,7 +255,7 @@ theorem separation {Q : Plane → ℝ} (hQ : Continuous Q) {u w v : Plane} (γ :
       intro t ht hQt
       rcases lt_trichotomy t s with h | h | h
       · exact (hlt t h).ne hQt
-      · subst h; rw [mem_setOf_eq, dist_self] at ht; linarith
+      · subst h; rw [mem_ofPred_eq, dist_self] at ht; linarith
       · exact (hgt t h).ne' hQt)
   set δ := min m₁ (min m₂ m₃) / 2 with hδdef
   have hδ : 0 < δ := by positivity
@@ -302,7 +302,7 @@ theorem separation {Q : Plane → ℝ} (hQ : Continuous Q) {u w v : Plane} (γ :
     intro t
     rw [hgφ]
     by_cases hσt : σ (γ t) < 1 / 2
-    · simp only [hφdef, hρid _ (hγB t), hσt, if_true]
+    · simp only [hφdef, hρid _ (hγB t), hσt, ite_true]
       rw [← hψγ t]
     · have hfar : η' / 2 ≤ dist t s := by
         by_contra hcon
@@ -313,7 +313,7 @@ theorem separation {Q : Plane → ℝ} (hQ : Continuous Q) {u w v : Plane} (γ :
       have hQbig : δ ≤ |Q (γ t)| := hδm₃.le.trans (hm₃le t hfar)
       have : ((h t : ℝ) : AddCircle (1 : ℝ)) = 0 := coe_clamp_eq_zero hδ hQbig
       rw [this]
-      simp only [hφdef, hρid _ (hγB t), hσt, if_false]
+      simp only [hφdef, hρid _ (hγB t), hσt, ite_false]
   have hγint : ∀ t, ∃ n : ℤ, g (γ t) - h t = n := by
     intro t
     have := hγlift t
@@ -357,12 +357,12 @@ theorem separation {Q : Plane → ℝ} (hQ : Continuous Q) {u w v : Plane} (γ :
     intro t
     rw [hgφ]
     by_cases hσt : σ (α t) < 1 / 2
-    · simp only [hφdef, hρid _ (hαB t), hσt, if_true]
+    · simp only [hφdef, hρid _ (hαB t), hσt, ite_true]
       have hmem : α t ∈ Lα := ⟨⟨t, rfl⟩, le_of_lt hσt⟩
       have hbig : δ ≤ |Q (α t)| := hδm₂.le.trans (hm₂le _ hmem)
       have := coe_clamp_eq_zero hδ hbig
       simpa only [hψdef, hρid _ (hαB t)] using this
-    · simp only [hφdef, hρid _ (hαB t), hσt, if_false]
+    · simp only [hφdef, hρid _ (hαB t), hσt, ite_false]
   have hαint : ∀ t, ∃ n : ℤ, g (α t) = n := by
     intro t
     obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp (hαlift t)

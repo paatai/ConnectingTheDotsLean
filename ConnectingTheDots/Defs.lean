@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Basic definitions
@@ -13,6 +15,8 @@ and "degree" always means `MvPolynomial.totalDegree`.
 * `D n` is the least `D` such that every set of `n` points of `ℝ²` lies in a single connected
   component of `Z(P)` for some nonzero `P` of total degree at most `D`.
 -/
+
+@[expose] public section
 
 open MvPolynomial Set
 
@@ -45,3 +49,5 @@ so this infimum is a minimum. -/
 noncomputable def D (n : ℕ) : ℕ := sInf (AdmissibleDegrees n)
 
 end ConnectingTheDots
+
+end

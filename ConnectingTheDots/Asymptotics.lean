@@ -27,6 +27,12 @@ noncomputable def betaFn (a : ℝ) : ℝ := a ^ 2 / 2 * (1 - 18 * a ^ 2 / (1 - a
 lemma numerics_beta : 2 * aOpt / cOpt - (aOpt / cOpt) ^ 2 < betaFn aOpt := by
   norm_num [aOpt, cOpt, betaFn]
 
+/-- The exact check stated in the paper (Section II.6): `β(a) > 2a/c - (a/c)²` for `a = 27/200`
+and `c = 4423/100 = 44.23`. -/
+lemma paper_exact_check :
+    2 * aOpt / (4423 / 100) - (aOpt / (4423 / 100)) ^ 2 < betaFn aOpt := by
+  norm_num [aOpt, betaFn]
+
 lemma aOpt_pos : 0 < aOpt := by norm_num [aOpt]
 
 lemma aOpt_lt_cOpt : aOpt < cOpt := by norm_num [aOpt, cOpt]
@@ -237,7 +243,7 @@ theorem exists_D_le_cOpt : ∃ M : ℝ, ∀ n : ℕ, 1 ≤ n → (D n : ℝ) ≤
   refine ⟨M₀ + 2, fun n hn => ?_⟩
   have hB : 0 ≤ cOpt * Real.sqrt n + M₀ :=
     add_nonneg (mul_nonneg (by norm_num [cOpt]) (Real.sqrt_nonneg _)) (Nat.cast_nonneg _)
-  have h := D_le_of_generic_bound hn (stageDegA n) hB
+  have h := D_le_of_generic_bound hn (stageDegA n)
     (fun S hS hgen => hM₀ n S hS (stageDegA n) le_rfl hgen)
   have h1 : ((⌊cOpt * Real.sqrt n + M₀⌋₊ : ℕ) : ℝ) ≤ cOpt * Real.sqrt n + M₀ := Nat.floor_le hB
   have h2 : (D n : ℝ) ≤ ((⌊cOpt * Real.sqrt n + M₀⌋₊ + 2 : ℕ) : ℝ) := by exact_mod_cast h

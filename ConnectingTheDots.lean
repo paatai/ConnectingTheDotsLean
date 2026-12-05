@@ -13,3 +13,4 @@ import ConnectingTheDots.Removal
 import ConnectingTheDots.UpperBound
 import ConnectingTheDots.Asymptotics
 import ConnectingTheDots.Main
+import ConnectingTheDots.Euclidean
