@@ -6,3 +6,5 @@ import ConnectingTheDots.LowerBound
 import ConnectingTheDots.Separation
 import ConnectingTheDots.Limit
 import ConnectingTheDots.Bezout
+import ConnectingTheDots.WitnessesGeom
+import ConnectingTheDots.WitnessesCount
