@@ -5,3 +5,4 @@ import ConnectingTheDots.Dim
 import ConnectingTheDots.LowerBound
 import ConnectingTheDots.Separation
 import ConnectingTheDots.Limit
+import ConnectingTheDots.Bezout
