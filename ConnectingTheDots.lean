@@ -1,2 +1,6 @@
 import ConnectingTheDots.Defs
 import ConnectingTheDots.Basic
+import ConnectingTheDots.Poly
+import ConnectingTheDots.Dim
+import ConnectingTheDots.LowerBound
+import ConnectingTheDots.Separation
