@@ -1,7 +1,7 @@
 import ConnectingTheDots
 
 /-!
-Run with `lake env lean AxiomCheck.lean` after `lake build`.
+Run with `lake env lean scripts/PrintAxioms.lean` after `lake build`.
 Prints the axioms used by the main theorems; the expected output lists only
 `propext`, `Classical.choice` and `Quot.sound`.
 -/
