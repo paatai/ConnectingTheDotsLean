@@ -11,3 +11,5 @@ import ConnectingTheDots.WitnessesCount
 import ConnectingTheDots.Generic
 import ConnectingTheDots.Removal
 import ConnectingTheDots.UpperBound
+import ConnectingTheDots.Asymptotics
+import ConnectingTheDots.Main
