@@ -9,3 +9,4 @@ import ConnectingTheDots.Bezout
 import ConnectingTheDots.WitnessesGeom
 import ConnectingTheDots.WitnessesCount
 import ConnectingTheDots.Generic
+import ConnectingTheDots.Removal
