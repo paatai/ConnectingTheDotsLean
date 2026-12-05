@@ -4,3 +4,4 @@ import ConnectingTheDots.Poly
 import ConnectingTheDots.Dim
 import ConnectingTheDots.LowerBound
 import ConnectingTheDots.Separation
+import ConnectingTheDots.Limit
