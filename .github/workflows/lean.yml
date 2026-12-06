@@ -1,0 +1,60 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Add swap
+        run: |
+          # Several Lean processes importing Mathlib can exceed the runner's RAM.
+          sudo fallocate -l 8G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          df -h /
+          free -h
+
+      - name: Install toolchain, fetch Mathlib cache, and build
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+          # The unpacked Mathlib cache is larger than the Actions cache limit.
+          use-github-cache: false
+          build-args: "-j 2"
+
+      - name: Check axioms, sorry, admit, and native_decide
+        run: |
+          set -euo pipefail
+          python3 scripts/ci_guard.py --sources
+          check_log="$(mktemp)"
+          axiom_log="$(mktemp)"
+          set +e
+          lake env lean scripts/CheckProject.lean >"$check_log" 2>&1
+          check_status=$?
+          lake env lean scripts/PrintAxioms.lean >"$axiom_log" 2>&1
+          axiom_status=$?
+          set -e
+          cat "$check_log"
+          cat "$axiom_log"
+          python3 scripts/ci_guard.py --check-log "$check_log" --axioms-log "$axiom_log"
+          if [ "$check_status" -ne 0 ] || [ "$axiom_status" -ne 0 ]; then
+            exit 1
+          fi
