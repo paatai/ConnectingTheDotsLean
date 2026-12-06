@@ -44,7 +44,6 @@ jobs:
           use-mathlib-cache: true
           # The unpacked Mathlib cache is larger than the Actions cache limit.
           use-github-cache: false
-          build-args: "-j 2"
 
       - name: Check axioms, sorry, admit, and native_decide
         run: |
