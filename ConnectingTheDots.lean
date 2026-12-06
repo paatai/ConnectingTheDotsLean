@@ -1,0 +1,16 @@
+import ConnectingTheDots.Defs
+import ConnectingTheDots.Basic
+import ConnectingTheDots.Poly
+import ConnectingTheDots.Dim
+import ConnectingTheDots.LowerBound
+import ConnectingTheDots.Separation
+import ConnectingTheDots.Limit
+import ConnectingTheDots.Bezout
+import ConnectingTheDots.WitnessesGeom
+import ConnectingTheDots.WitnessesCount
+import ConnectingTheDots.Generic
+import ConnectingTheDots.Removal
+import ConnectingTheDots.UpperBound
+import ConnectingTheDots.Asymptotics
+import ConnectingTheDots.Main
+import ConnectingTheDots.Euclidean
