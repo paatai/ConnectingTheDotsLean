@@ -22,13 +22,19 @@ jobs:
 
       - name: Add swap
         run: |
-          # Several Lean processes importing Mathlib can exceed the runner's RAM.
-          sudo fallocate -l 8G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          # Hosted runners may already have /swapfile active. Add swap only when
+          # none is present, and never reuse that path (fallocate returns "Text file busy").
+          if swapon --show | grep -q .; then
+            echo "swap already present"
+          else
+            sudo fallocate -l 8G /mnt/extra-swap
+            sudo chmod 600 /mnt/extra-swap
+            sudo mkswap /mnt/extra-swap
+            sudo swapon /mnt/extra-swap
+          fi
           df -h /
           free -h
+          swapon --show
 
       - name: Install toolchain, fetch Mathlib cache, and build
         uses: leanprover/lean-action@v1
